@@ -20,18 +20,10 @@
     "@type": "Person",
     "name": "Marco Vargas",
     "jobTitle": "Architect",
-    "url": "https://www.marcovargas.pt",
-    "email": "mail@marcovargas.pt"
+    "url": "https://www.marcovargas.pt"
   }
   </script>
   <style>
-    @font-face {
-      font-family: "Nimbus Sans L";
-      src: url("./NimbusSansL-Reg.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
     * {
       box-sizing: border-box;
     }
@@ -56,7 +48,7 @@
     body {
       background: #ffffff;
       color: #000000;
-      font-family: "Nimbus Sans L", sans-serif;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
       font-weight: 400;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
@@ -86,7 +78,7 @@
       .sidebar {
         position: fixed;
         top: 60px;
-        left: 100px;
+        left: 60px;
         width: 260px;
       }
       .main {
@@ -102,24 +94,22 @@
       margin-bottom: 0;
       letter-spacing: 0.03em;
     }
-    .name-row a {
-      color: #000000;
-    }
-    .name-row a:hover,
-    .name-row a:focus-visible,
-    .name-row a:active {
-      color: var(--link-blue);
+    .role-line,
+    .contact-block {
+      font-size: 0.85em;
     }
     .contact-block {
-      margin-top: 0;
+      position: fixed;
+      left: var(--gutter);
+      bottom: calc(var(--gutter) + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 900px) {
+      .contact-block {
+        left: 60px;
+        bottom: 60px;
+      }
     }
     .contact-block a {
-      display: block;
-    }
-    .nav {
-      margin-top: 48px;
-    }
-    .nav a {
       display: block;
     }
 
@@ -128,29 +118,16 @@
       color: inherit;
       text-decoration: none;
     }
+    /* Contacto: mantém o mailto, sem qualquer mudança visual ao clicar */
     .contact-block a,
-    .nav a {
-      color: #000000;
-    }
+    .contact-block a:visited,
     .contact-block a:hover,
+    .contact-block a:focus,
     .contact-block a:focus-visible,
-    .contact-block a:active,
-    .nav a:hover,
-    .nav a:focus-visible,
-    .nav a:active {
-      color: var(--link-blue);
-    }
-    .nav a.active {
-      color: var(--link-blue);
-    }
-    .about-content.open {
-      display: block;
-    }
-    .about-content p {
-      margin: 0 0 24px 0;
-    }
-    .about-content p:last-child {
-      margin-bottom: 0;
+    .contact-block a:active {
+      color: #000000;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .seo-context {
@@ -165,45 +142,21 @@
       clip: rect(0 0 0 0);
       clip-path: inset(50%);
     }
-
-    /* No desktop, o About fica alinhado com o topo do sidebar (sem espaço extra) */
-    @media (min-width: 900px) {
-      .about-content {
-        margin-top: 0;
-      }
-    }
   </style>
 </head>
 <body>
   <div class="page">
     <div class="sidebar">
-      <div class="name-row"><a href="#" id=>MARCO VARGAS</a></div>
-      <div class="role-line">Arquitecto</div>
+      <div class="name-row">MARCO VARGAS</div>
+      <div class="role-line">arquitecto</div>
       <div class="contact-block">
-        <a href="mailto:mail@marcovargas.pt">mail@marcovargas.pt</a>
+        <a href="mailto:mail@marcovargas.pt">contacto</a>
       </div>
 
-  <div class="seo-context">
-    Marco Vargas is an architect based in Portugal. His work includes Villa Mater: a House in Azores.
+      <div class="seo-context">
+        Marco Vargas is an architect based in Portugal. His work includes Villa Mater: a House in Azores.
+      </div>
+    </div>
   </div>
-
-  <script>
-    var aboutLink = document.getElementById('about-link');
-    var aboutContent = document.getElementById('about-content');
-    var homeLink = document.getElementById('home-link');
-
-    aboutLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      var isOpen = aboutContent.classList.toggle('open');
-      aboutLink.classList.toggle('active', isOpen);
-    });
-
-    homeLink.addEventListener('click', function (e) {
-      e.preventDefault();
-      aboutContent.classList.remove('open');
-      aboutLink.classList.remove('active');
-      window.scrollTo(0, 0);
-    });
-  </script>
 </body>
 </html>
