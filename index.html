@@ -87,11 +87,14 @@
         left: 60px;
         width: 260px;
       }
-      /* margin-top alinha a primeira linha do ensaio com a linha do título */
+      /* margin-top alinha a primeira linha do conteúdo com a linha do título activo */
       .main {
         margin-top: 141px;
         margin-left: 400px;
         max-width: 700px;
+      }
+      #work {
+        margin-top: 166.5px;
       }
     }
 
@@ -103,7 +106,7 @@
     }
     .role-line,
     .contact-block,
-    .essay-title {
+    .title {
       font-size: 0.85em;
     }
     .contact-block {
@@ -121,10 +124,10 @@
       display: block;
     }
 
-    /* ---- Título do ensaio ---- */
-    .essay-title {
+    /* ---- Títulos (botões) ---- */
+    .title {
       display: block;
-      margin: 1.5em 0 0 0;
+      margin: 0;
       padding: 0;
       background: none;
       border: 0;
@@ -136,10 +139,13 @@
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
     }
-    .essay-title:focus {
+    .title-essay {
+      margin-top: 1.5em;
+    }
+    .title:focus {
       outline: none;
     }
-    .essay-title:focus-visible {
+    .title:focus-visible {
       text-decoration: underline;
     }
 
@@ -151,20 +157,32 @@
       display: inline-block;
     }
 
-    /* ---- Estado: ensaio aberto ---- */
-    /* visibility mantém o espaço ocupado, por isso o título não se move */
+    /* ---- Lista de obras ---- */
+    .work-group {
+      margin-bottom: 3em;
+    }
+    .work-group p.work-studio {
+      letter-spacing: 0.03em;
+    }
+
+    /* ---- Estados ---- */
+    /* visibility mantém o espaço ocupado, por isso o título activo não se move */
     .name-row,
     .role-line,
-    .contact-block {
+    .contact-block,
+    .title {
       transition: opacity 0.25s ease, visibility 0.25s ease;
     }
-    body.essay-open .name-row,
-    body.essay-open .role-line,
-    body.essay-open .contact-block {
+    body.view-open .name-row,
+    body.view-open .role-line,
+    body.view-open .contact-block,
+    body.view-essay .title-work,
+    body.view-work .title-essay {
       visibility: hidden;
       opacity: 0;
     }
-    body.essay-open .main {
+    body.view-essay #essay,
+    body.view-work #work {
       display: block;
     }
 
@@ -186,15 +204,6 @@
       -webkit-user-drag: none;
       user-select: text;
       -webkit-user-select: text;
-    }
-    .ig-row a,
-    .ig-row a:visited,
-    .ig-row a:hover,
-    .ig-row a:focus,
-    .ig-row a:active {
-      color: #000000;
-      outline: none;
-      -webkit-tap-highlight-color: transparent;
     }
     .ig-row a:focus-visible {
       text-decoration: underline;
@@ -220,7 +229,8 @@
       <div class="name-row">MARCO VARGAS</div>
       <div class="role-line">architect</div>
 
-      <button type="button" class="essay-title" id="essay-toggle" aria-expanded="false" aria-controls="essay">Form follows Idea</button>
+      <button type="button" class="title title-essay" data-hash="#form-follows-idea" aria-expanded="false" aria-controls="essay">Form follows Idea</button>
+      <button type="button" class="title title-work" data-hash="#selected-work" aria-expanded="false" aria-controls="work">Selected work</button>
 
       <div class="contact-block">
         <div class="ig-row">
@@ -241,33 +251,71 @@
       <p>This is a contradiction, and I work inside it. My practice is a constant negotiation between doubt and faith over how space should be experienced, and over what in it is common to every human life.</p>
       <p>It may be an impossible task. I pursue it anyway, in the hope of making spaces where one feels at home.</p>
     </main>
+
+    <main class="main" id="work">
+      <div class="work-group">
+        <p>Villa Mater, a house in Azores<br />Master's thesis, FAUP, 2025</p>
+      </div>
+
+      <div class="work-group">
+        <p class="work-studio">Caiano &amp; Morgado Arquitectos, 2026</p>
+        <p>Edifício do Castelo, University of Minho, Braga<br />Rehabilitation of a sector of the building, competition winner<br />Execution drawings, ongoing</p>
+      </div>
+
+      <div class="work-group">
+        <p class="work-studio">Ebejer Bonnici, 2025–2026</p>
+        <p>Nara, residential apartments, Birkirkara, Malta<br />MEP drawings, Execution drawings, ongoing</p>
+        <p>Collingham, apartment renovation, London, United Kingdom<br />Concept design, BIM model, visualisation, ongoing</p>
+        <p>Naxxar, single-family house, Naxxar, Malta<br />Concept design, visualisation, ongoing</p>
+        <p>Santu Rokku, renovation of an 18th-century palazzo, Birkirkara, Malta<br />Concept design, visualisation, ongoing</p>
+        <p>Dar Seba, single-family house, Gnien, Malta<br />Concept design, ongoing</p>
+      </div>
+
+      <div class="work-group">
+        <p class="work-studio">Private commissions, 2026</p>
+        <p>Maria do Vale, renovation, Beja, Portugal<br />Concept design, ongoing</p>
+        <p>AFPA, headquarters, Cortegaça, Portugal<br />Concept design, ongoing</p>
+      </div>
+    </main>
   </div>
 
   <script>
     (function () {
       var body = document.body;
-      var btn = document.getElementById("essay-toggle");
-      var hash = "#form-follows-idea";
+      var buttons = document.querySelectorAll(".title");
+      var views = {
+        "#form-follows-idea": { cls: "view-essay", title: "Form follows Idea | Marco Vargas" },
+        "#selected-work": { cls: "view-work", title: "Selected work | Marco Vargas" }
+      };
 
       function sync() {
-        var open = location.hash === hash;
-        body.classList.toggle("essay-open", open);
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        document.title = open ? "Form follows Idea | Marco Vargas" : "Marco Vargas";
+        var v = views[location.hash];
+        body.classList.remove("view-open", "view-essay", "view-work");
+        if (v) {
+          body.classList.add("view-open", v.cls);
+        }
+        document.title = v ? v.title : "Marco Vargas";
+        for (var i = 0; i < buttons.length; i++) {
+          var active = buttons[i].getAttribute("data-hash") === location.hash;
+          buttons[i].setAttribute("aria-expanded", active ? "true" : "false");
+        }
       }
 
-      btn.addEventListener("click", function () {
-        if (location.hash === hash) {
-          try {
-            history.pushState(null, "", location.pathname + location.search);
-            sync();
-          } catch (e) {
-            location.hash = "";
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function () {
+          var hash = this.getAttribute("data-hash");
+          if (location.hash === hash) {
+            try {
+              history.pushState(null, "", location.pathname + location.search);
+              sync();
+            } catch (e) {
+              location.hash = "";
+            }
+          } else {
+            location.hash = hash;
           }
-        } else {
-          location.hash = hash;
-        }
-      });
+        });
+      }
 
       window.addEventListener("hashchange", sync);
       window.addEventListener("popstate", sync);
