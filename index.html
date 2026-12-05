@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
   <meta property="og:title" content="Marco Vargas" />
   <meta property="og:description" content="Marco Vargas is an architect based in Portugal." />
   <meta property="og:url" content="https://www.marcovargas.pt/" />
-  <meta property="og:locale" content="pt_PT" />
+  <meta property="og:locale" content="en_GB" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -66,7 +66,13 @@
       flex-shrink: 0;
     }
     .main {
-      margin-top: 0;
+      display: none;
+      margin-top: 2em;
+      font-size: 0.85em;
+      max-width: 38em;
+    }
+    .main p {
+      margin: 0 0 1.5em 0;
     }
 
     @media (min-width: 900px) {
@@ -81,8 +87,9 @@
         left: 60px;
         width: 260px;
       }
+      /* margin-top alinha a primeira linha do ensaio com a linha do título */
       .main {
-        margin-top: 60px;
+        margin-top: 141px;
         margin-left: 400px;
         max-width: 700px;
       }
@@ -95,7 +102,8 @@
       letter-spacing: 0.03em;
     }
     .role-line,
-    .contact-block {
+    .contact-block,
+    .essay-title {
       font-size: 0.85em;
     }
     .contact-block {
@@ -113,12 +121,59 @@
       display: block;
     }
 
+    /* ---- Título do ensaio ---- */
+    .essay-title {
+      display: block;
+      margin: 1.5em 0 0 0;
+      padding: 0;
+      background: none;
+      border: 0;
+      font-family: inherit;
+      line-height: inherit;
+      letter-spacing: 0.03em;
+      color: #000000;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .essay-title:focus {
+      outline: none;
+    }
+    .essay-title:focus-visible {
+      text-decoration: underline;
+    }
+
+    /* ---- Instagram ---- */
+    .ig-row {
+      margin: 0 0 1.5em 0;
+    }
+    .contact-block .ig-row a {
+      display: inline-block;
+    }
+
+    /* ---- Estado: ensaio aberto ---- */
+    /* visibility mantém o espaço ocupado, por isso o título não se move */
+    .name-row,
+    .role-line,
+    .contact-block {
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    body.essay-open .name-row,
+    body.essay-open .role-line,
+    body.essay-open .contact-block {
+      visibility: hidden;
+      opacity: 0;
+    }
+    body.essay-open .main {
+      display: block;
+    }
+
     /* ---- Links ---- */
     a {
       color: inherit;
       text-decoration: none;
     }
-    /* Contacto: mantém o mailto, sem qualquer mudança visual ao clicar */
+    /* Email: texto real, clicável (mailto) e selecionável, sem mudança visual ao clicar */
     .contact-block a,
     .contact-block a:visited,
     .contact-block a:hover,
@@ -128,6 +183,21 @@
       color: #000000;
       outline: none;
       -webkit-tap-highlight-color: transparent;
+      -webkit-user-drag: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    .ig-row a,
+    .ig-row a:visited,
+    .ig-row a:hover,
+    .ig-row a:focus,
+    .ig-row a:active {
+      color: #000000;
+      outline: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ig-row a:focus-visible {
+      text-decoration: underline;
     }
 
     .seo-context {
@@ -148,15 +218,61 @@
   <div class="page">
     <div class="sidebar">
       <div class="name-row">MARCO VARGAS</div>
-      <div class="role-line">arquitecto</div>
+      <div class="role-line">architect</div>
+
+      <button type="button" class="essay-title" id="essay-toggle" aria-expanded="false" aria-controls="essay">Form follows Idea</button>
+
       <div class="contact-block">
-        <a href="mailto:mail@marcovargas.pt">contacto</a>
+        <div class="ig-row">
+          <a href="https://www.instagram.com/marcovargas" target="_blank" rel="noopener" aria-label="Instagram">@</a>
+        </div>
+        <a href="mailto:mail@marcovargas.pt">mail@marcovargas.pt</a>
       </div>
 
       <div class="seo-context">
         Marco Vargas is an architect based in Portugal. His work includes Villa Mater: a House in Azores.
       </div>
     </div>
+
+    <main class="main" id="essay">
+      <p>I want to understand how space takes form.</p>
+      <p>Space is void, absence, something that cannot be held. Yet architecture asks it to have a shape. What form does emptiness take when we try to contain it?</p>
+      <p>I do not design forms for their own sake, and I do not begin from how a form makes us feel. The form follows the idea of space, and space is what gives the form. Feeling comes afterwards, as a consequence.</p>
+      <p>This is a contradiction, and I work inside it. My practice is a constant negotiation between doubt and faith over how space should be experienced, and over what in it is common to every human life.</p>
+      <p>It may be an impossible task. I pursue it anyway, in the hope of making spaces where one feels at home.</p>
+    </main>
   </div>
+
+  <script>
+    (function () {
+      var body = document.body;
+      var btn = document.getElementById("essay-toggle");
+      var hash = "#form-follows-idea";
+
+      function sync() {
+        var open = location.hash === hash;
+        body.classList.toggle("essay-open", open);
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.title = open ? "Form follows Idea | Marco Vargas" : "Marco Vargas";
+      }
+
+      btn.addEventListener("click", function () {
+        if (location.hash === hash) {
+          try {
+            history.pushState(null, "", location.pathname + location.search);
+            sync();
+          } catch (e) {
+            location.hash = "";
+          }
+        } else {
+          location.hash = hash;
+        }
+      });
+
+      window.addEventListener("hashchange", sync);
+      window.addEventListener("popstate", sync);
+      sync();
+    })();
+  </script>
 </body>
 </html>
