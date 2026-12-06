@@ -87,14 +87,15 @@
         left: 60px;
         width: 260px;
       }
-      /* margin-top alinha a primeira linha do conteúdo com a linha do título activo */
+      /* margin-top alinha a primeira linha do conteúdo com a linha do título activo:
+         Selected work = 166.5px, Form follows Idea = 166.5px + linha + intervalo = 217.5px */
       .main {
-        margin-top: 141px;
+        margin-top: 166.5px;
         margin-left: 400px;
         max-width: 700px;
       }
-      #work {
-        margin-top: 166.5px;
+      #essay {
+        margin-top: 217.5px;
       }
     }
 
@@ -138,6 +139,9 @@
       text-align: left;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
+    }
+    .title-work {
+      margin-top: 3em;
     }
     .title-essay {
       margin-top: 1.5em;
@@ -229,8 +233,8 @@
       <div class="name-row">MARCO VARGAS</div>
       <div class="role-line">architect</div>
 
-      <button type="button" class="title title-essay" data-hash="#form-follows-idea" aria-expanded="false" aria-controls="essay">Form follows Idea</button>
       <button type="button" class="title title-work" data-hash="#selected-work" aria-expanded="false" aria-controls="work">Selected work</button>
+      <button type="button" class="title title-essay" data-hash="#form-follows-idea" aria-expanded="false" aria-controls="essay">Form follows Idea</button>
 
       <div class="contact-block">
         <div class="ig-row">
@@ -269,7 +273,7 @@
 
       <div class="work-group">
         <p class="work-studio">Faculty of Architecture of the University of Porto, 2025</p>
-        <p>Villa Mater, a house in Azores<br />Master's thesis, Porto, Portugal</p>
+        <p>Villa Mater, a house in Azores<br />Master's thesis, FAUP, Porto, Portugal</p>
       </div>
 
       <div class="work-group">
