@@ -169,6 +169,18 @@
       letter-spacing: 0.03em;
     }
 
+    /* ---- Lista de obras no telemóvel ---- */
+    /* O JS reduz o tamanho do texto até a linha mais longa caber sem quebrar.
+       Se for preciso ir abaixo do mínimo legível, a classe .wrap volta a permitir quebra. */
+    @media (max-width: 899px) {
+      #work p {
+        white-space: nowrap;
+      }
+      #work.wrap p {
+        white-space: normal;
+      }
+    }
+
     /* ---- Estados ---- */
     /* visibility mantém o espaço ocupado, por isso o título activo não se move */
     .name-row,
@@ -265,7 +277,7 @@
         <p>Nara, residential apartments, Birkirkara, Malta (ongoing)<br />MEP drawings, execution drawings</p>
         <p>Collingham, apartment renovation, London, UK (ongoing)<br />Concept design, visualisation</p>
         <p>Naxxar, single-family housing, Naxxar, Malta (ongoing)<br />Concept design, visualisation</p>
-        <p>Santu Rokku, rehabilitation of an 18th-century palazzo, Birkirkara, Malta (ongoing)<br />Concept design, visualisation</p>
+        <p>Santu Rokku, palazzo rehabilitation, Birkirkara, Malta (ongoing)<br />Concept design, visualisation</p>
         <p>Dar Seba, single-family house, Gnien, Malta (ongoing)<br />Concept design</p>
       </div>
 
@@ -291,6 +303,32 @@
         "#selected-work": { cls: "view-work", title: "Selected work | Marco Vargas" }
       };
 
+      var work = document.getElementById("work");
+      var MIN_FONT = 10; /* tamanho mínimo legível, em px */
+
+      function fitWork() {
+        work.style.fontSize = "";
+        work.classList.remove("wrap");
+        if (window.innerWidth >= 900 || !body.classList.contains("view-work")) return;
+
+        var avail = work.clientWidth;
+        var ps = work.querySelectorAll("p");
+        var widest = 0;
+        for (var j = 0; j < ps.length; j++) {
+          widest = Math.max(widest, ps[j].scrollWidth);
+        }
+        if (widest <= avail) return;
+
+        var current = parseFloat(getComputedStyle(work).fontSize);
+        var next = Math.floor((current * avail / widest) * 10) / 10;
+        if (next < MIN_FONT) {
+          work.style.fontSize = MIN_FONT + "px";
+          work.classList.add("wrap");
+        } else {
+          work.style.fontSize = next + "px";
+        }
+      }
+
       function sync() {
         var v = views[location.hash];
         body.classList.remove("view-open", "view-essay", "view-work");
@@ -298,6 +336,7 @@
           body.classList.add("view-open", v.cls);
         }
         document.title = v ? v.title : "Marco Vargas";
+        fitWork();
         for (var i = 0; i < buttons.length; i++) {
           var active = buttons[i].getAttribute("data-hash") === location.hash;
           buttons[i].setAttribute("aria-expanded", active ? "true" : "false");
@@ -322,6 +361,8 @@
 
       window.addEventListener("hashchange", sync);
       window.addEventListener("popstate", sync);
+      window.addEventListener("resize", fitWork);
+      window.addEventListener("orientationchange", fitWork);
       sync();
     })();
   </script>
