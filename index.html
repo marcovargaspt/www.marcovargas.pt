@@ -88,13 +88,13 @@
         width: 260px;
       }
       /* margin-top alinha a primeira linha do conteúdo com a linha do título activo:
-         Selected work = 166.5px, Essay = 166.5px + linha + intervalo = 217.5px */
+         Selected work = 166.5px, Bio = 166.5px + linha + intervalo = 217.5px */
       .main {
         margin-top: 166.5px;
         margin-left: 400px;
         max-width: 700px;
       }
-      #essay {
+      #bio {
         margin-top: 217.5px;
       }
     }
@@ -143,8 +143,11 @@
     .title-work {
       margin-top: 3em;
     }
-    .title-essay {
+    .title-bio {
       margin-top: 1.5em;
+    }
+    .title[hidden] {
+      display: none;
     }
     .title:focus {
       outline: none;
@@ -192,12 +195,12 @@
     body.view-open .name-row,
     body.view-open .role-line,
     body.view-open .contact-block,
-    body.view-essay .title-work,
-    body.view-work .title-essay {
+    body.view-bio .title-work,
+    body.view-work .title-bio {
       visibility: hidden;
       opacity: 0;
     }
-    body.view-essay #essay,
+    body.view-bio #bio,
     body.view-work #work {
       display: block;
     }
@@ -246,7 +249,8 @@
       <div class="role-line">architect</div>
 
       <button type="button" class="title title-work" data-hash="#selected-work" aria-expanded="false" aria-controls="work">Selected work</button>
-      <button type="button" class="title title-essay" data-hash="#essay" aria-expanded="false" aria-controls="essay">Essay</button>
+      <!-- Bio: quando o texto estiver escrito, apagar o atributo "hidden" do botão abaixo -->
+      <button type="button" class="title title-bio" data-hash="#bio" aria-expanded="false" aria-controls="bio" hidden>Bio</button>
 
       <div class="contact-block">
         <div class="ig-row">
@@ -256,14 +260,13 @@
       </div>
 
       <div class="seo-context">
-        Marco Vargas is an architect based in Portugal.
+        Marco Vargas is an architect based in Portugal. His work includes Villa Mater: a House in Azores.
       </div>
     </div>
 
-    <main class="main" id="essay">
-      <p>Space is void, absence, something that cannot be held. Yet architecture asks it to have a shape. What form does emptiness take when we try to contain it?</p>
-      <p>We do not design forms for their own sake, and we do not begin from how a form makes us feel. The form follows the idea, and the idea is space. Feeling comes afterwards, as a consequence.</p>
-      <p>This is a contradiction, and we work inside it. Our practice is a constant negotiation between doubt and faith over how space should be experienced, and over what in it is common to every human life. In the hope of making spaces where one feels at home.</p>
+    <main class="main" id="bio">
+      <!-- Escrever aqui a bio, em terceira pessoa, num ou dois <p> -->
+      <p></p>
     </main>
 
     <main class="main" id="work">
@@ -299,7 +302,7 @@
       var body = document.body;
       var buttons = document.querySelectorAll(".title");
       var views = {
-        "#essay": { cls: "view-essay", title: "Essay | Marco Vargas" },
+        "#bio": { cls: "view-bio", title: "Bio | Marco Vargas" },
         "#selected-work": { cls: "view-work", title: "Selected work | Marco Vargas" }
       };
 
@@ -331,7 +334,9 @@
 
       function sync() {
         var v = views[location.hash];
-        body.classList.remove("view-open", "view-essay", "view-work");
+        var target = document.querySelector('.title[data-hash="' + location.hash + '"]');
+        if (!target || target.hidden) v = undefined;
+        body.classList.remove("view-open", "view-bio", "view-work");
         if (v) {
           body.classList.add("view-open", v.cls);
         }
